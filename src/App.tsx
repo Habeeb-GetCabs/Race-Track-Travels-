@@ -1,76 +1,51 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import { useState } from 'react';
-import { AboutSection } from './components/AboutSection';
+import { ArrowUpRight, ArrowRight, Menu, X, Phone, MessageCircle, MapPin, ShieldCheck, Clock3, CarFront, Plane, Mountain, Route, Star, Check, ChevronRight } from 'lucide-react';
 import { BookingSection, type BookingPrefill } from './components/BookingSection';
-import { DestinationsSection } from './components/DestinationsSection';
-import { FleetSection } from './components/FleetSection';
 import { Footer } from './components/Footer';
-import { Header } from './components/Header';
-import { HeroSection } from './components/HeroSection';
-import { ServicesSection } from './components/ServicesSection';
-import { WhyChooseSection } from './components/WhyChooseSection';
-import type { Destination, TripTypeOption, VehicleOption } from './data/siteContent';
+import { type Destination, type TripTypeOption, type VehicleOption, FLEET_VEHICLES, POPULAR_DESTINATIONS, TRAVEL_SERVICES, SITE_CONFIG } from './data/siteContent';
+
+const photo = {
+  hero: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=88',
+  road: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=85',
+  city: 'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=85',
+  ooty: 'https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=1200&q=85',
+  hills: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85',
+  tea: 'https://images.unsplash.com/photo-1563911302283-d2bc129e7570?auto=format&fit=crop&w=1200&q=85',
+};
+const wa = SITE_CONFIG.whatsappBaseUrl;
+const nav = [{label:'Our story',href:'#about'},{label:'Our fleet',href:'#fleet'},{label:'Experiences',href:'#services'},{label:'Destinations',href:'#destinations'}];
 
 export default function App() {
-  const [bookingPrefill, setBookingPrefill] = useState<BookingPrefill | null>(null);
-
-  const scrollToBooking = () => {
-    const el = document.getElementById('booking');
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const handleSelectVehicle = (vehicle: VehicleOption) => {
-    setBookingPrefill({
-      vehiclePreference: vehicle,
-      nonce: Date.now(),
-    });
-    scrollToBooking();
-  };
-
-  const handleSelectService = (tripType: TripTypeOption) => {
-    setBookingPrefill({
-      tripType,
-      nonce: Date.now(),
-    });
-    scrollToBooking();
-  };
-
-  const handleSelectDestination = (destination: Destination) => {
-    setBookingPrefill({
-      pickupLocation: 'Coimbatore',
-      dropLocation: destination.name,
-      tripType: destination.suggestedTripType,
-      nonce: Date.now(),
-    });
-    scrollToBooking();
-  };
-
-  return (
-    <div className="min-h-screen bg-[#080808] text-white">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-[#C8A45D] focus:text-[#080808] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
-      >
-        Skip to main content
-      </a>
-
-      <Header />
-
-      <main id="main-content">
-        <HeroSection />
-        <AboutSection />
-        <FleetSection onSelectVehicle={handleSelectVehicle} />
-        <ServicesSection onSelectService={handleSelectService} />
-        <WhyChooseSection />
-        <DestinationsSection onSelectDestination={handleSelectDestination} />
-        <BookingSection prefill={bookingPrefill} />
-      </main>
-
-      <Footer />
-    </div>
-  );
+  const [bookingPrefill,setBookingPrefill]=useState<BookingPrefill|null>(null);
+  const [menuOpen,setMenuOpen]=useState(false);
+  const scrollBooking=()=>document.getElementById('booking')?.scrollIntoView({behavior:'smooth'});
+  const chooseVehicle=(vehicle:VehicleOption)=>{setBookingPrefill({vehiclePreference:vehicle,nonce:Date.now()});scrollBooking();};
+  const chooseService=(tripType:TripTypeOption)=>{setBookingPrefill({tripType,nonce:Date.now()});scrollBooking();};
+  const chooseDestination=(destination:Destination)=>{setBookingPrefill({pickupLocation:'Coimbatore',dropLocation:destination.name,tripType:destination.suggestedTripType,nonce:Date.now()});scrollBooking();};
+  return <div className="site-shell">
+    <div className="topline"><span>PRIVATE CHAUFFEUR & TRAVEL EXPERIENCES</span><span>COIMBATORE · TAMIL NADU</span><a href={SITE_CONFIG.telHref}><Phone size={13}/> {SITE_CONFIG.phoneDisplay}</a></div>
+    <header className="site-header">
+      <a href="#" className="brand-lockup" aria-label="Race Track Travels home"><span className="brand-mark">RT<span>✦</span></span><span className="brand-name">RACE TRACK <b>TRAVELS</b><small>JOURNEYS, REFINED.</small></span></a>
+      <nav className="desktop-nav">{nav.map(n=><a key={n.href} href={n.href}>{n.label}</a>)}</nav>
+      <button className="header-cta" onClick={scrollBooking}>Plan your journey <ArrowUpRight size={16}/></button>
+      <button className="mobile-menu" aria-label="Toggle menu" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button>
+    </header>
+    {menuOpen&&<nav className="mobile-nav">{nav.map(n=><a key={n.href} href={n.href} onClick={()=>setMenuOpen(false)}>{n.label}</a>)}<button onClick={()=>{setMenuOpen(false);scrollBooking();}}>Plan your journey</button></nav>}
+    <main>
+      <section className="hero" style={{backgroundImage:'linear-gradient(90deg,rgba(5,7,8,.91) 0%,rgba(5,7,8,.68) 43%,rgba(5,7,8,.12) 100%),linear-gradient(0deg,rgba(5,7,8,.55),transparent 38%),url('+photo.hero+')'}}>
+        <div className="hero-content"><div className="eyebrow"><span/> THE ART OF ARRIVING</div><h1>Every mile.<br/><em>Made memorable.</em></h1><p>Thoughtful journeys, trusted chauffeurs and the freedom to travel at your own pace. Discover South India with Race Track Travels.</p><div className="hero-actions"><button className="button-gold" onClick={scrollBooking}>Plan your journey <ArrowUpRight size={17}/></button><a className="button-quiet" href={SITE_CONFIG.telHref}><Phone size={16}/> Speak to our team</a></div><div className="hero-foot"><span><MapPin size={14}/> BASED IN COIMBATORE</span><span>LOCAL · OUTSTATION · EXPERIENCES</span></div></div>
+        <div className="hero-index"><span>01</span><i/> A BETTER WAY TO GO</div>
+      </section>
+      <section className="trust-strip"><div><span className="trust-icon"><ShieldCheck/></span><p><b>Travel with confidence</b><small>Professional, courteous chauffeurs</small></p></div><div><span className="trust-icon"><CarFront/></span><p><b>Comfort in every class</b><small>A considered choice of vehicles</small></p></div><div><span className="trust-icon"><Clock3/></span><p><b>Your time matters</b><small>Pickups planned around you</small></p></div><div><span className="trust-icon"><MessageCircle/></span><p><b>Personal assistance</b><small>Direct booking by call or WhatsApp</small></p></div></section>
+      <section className="intro-section section-pad" id="about"><div className="section-kicker">01 / THE DIFFERENCE</div><div className="intro-grid"><div><h2>Not just a ride.<br/><em>A considered journey.</em></h2></div><div className="intro-copy"><p className="lead">The best journeys are about more than the destination. They are about feeling at ease from the moment you leave.</p><p>From a quick city appointment to a long, scenic escape, Race Track Travels brings together dependable vehicles, thoughtful service and local route knowledge to make every journey feel effortless.</p><a className="text-link" href="#services">Discover how we travel <ArrowUpRight size={16}/></a></div></div></section>
+      <section className="fleet-section section-pad" id="fleet"><div className="section-heading"><div><div className="section-kicker">02 / THE FLEET</div><h2>Choose your <em>comfort.</em></h2></div><p>A vehicle for every kind of journey.<br/>Always with your comfort in mind.</p></div><div className="fleet-grid">{FLEET_VEHICLES.map((v,i)=><article className="fleet-card" key={v.id}><div className="fleet-photo"><img src={v.image} alt={v.imageAlt} loading="lazy"/><span className="fleet-number">0{i+1}</span></div><div className="fleet-info"><div className="fleet-category">{v.category}</div><h3>{v.name}</h3><p>{v.summary}</p><div className="fleet-meta"><span><CarFront size={14}/>{v.passengers}</span><span>{v.luggage}</span></div><button className="text-link" onClick={()=>chooseVehicle(v.name)}>Enquire about this vehicle <ArrowUpRight size={15}/></button></div></article>)}</div></section>
+      <section className="statement-band" style={{backgroundImage:'linear-gradient(90deg,rgba(8,10,10,.91),rgba(8,10,10,.48)),url('+photo.road+')'}}><div className="section-kicker">THE ROAD IS YOURS</div><h2>Go beyond the<br/><em>usual route.</em></h2><p>Unhurried escapes. Meaningful detours. The places you have been meaning to see.</p><button className="button-outline" onClick={()=>chooseService('Holiday & Sightseeing Tour')}>Explore a private trip <ArrowUpRight size={16}/></button></section>
+      <section className="services-section section-pad" id="services"><div className="section-heading"><div><div className="section-kicker">03 / HOW WE HELP</div><h2>Travel, <em>your way.</em></h2></div><p>Tell us where life is taking you.<br/>We will help you get there.</p></div><div className="services-grid">{TRAVEL_SERVICES.map((s,i)=>{const Icon=[Route,CarFront,ArrowRight,Clock3,Plane,Mountain,Star][i];return <button className="service-card" key={s.number} onClick={()=>chooseService(s.tripType)}><span className="service-top"><span>{s.number}</span><Icon size={22}/></span><h3>{s.title}</h3><p>{s.description}</p><span className="service-detail">{s.detail}</span><span className="service-arrow"><ArrowUpRight size={18}/></span></button>})}</div></section>
+      <section className="destinations-section section-pad" id="destinations"><div className="section-heading"><div><div className="section-kicker">04 / FIND YOUR SOMEWHERE</div><h2>South India, <em>closer.</em></h2></div><p>From cool mountain air to vibrant city streets,<br/>let the journey be part of the story.</p></div><div className="destination-grid"><button className="destination-card destination-large" onClick={()=>chooseDestination(POPULAR_DESTINATIONS[0])} style={{backgroundImage:'linear-gradient(0deg,rgba(0,0,0,.72),transparent 65%),url('+photo.ooty+')'}}><span>THE NILGIRIS</span><b>Ooty & Coonoor</b><i>Explore the hills <ArrowUpRight size={16}/></i></button><button className="destination-card" onClick={()=>chooseDestination(POPULAR_DESTINATIONS[2])} style={{backgroundImage:'linear-gradient(0deg,rgba(0,0,0,.72),transparent 65%),url('+photo.tea+')'}}><span>KERALA</span><b>Munnar</b><i>Explore the hills <ArrowUpRight size={16}/></i></button><button className="destination-card" onClick={()=>chooseDestination(POPULAR_DESTINATIONS[1])} style={{backgroundImage:'linear-gradient(0deg,rgba(0,0,0,.72),transparent 65%),url('+photo.hills+')'}}><span>TAMIL NADU</span><b>Kodaikanal</b><i>Explore the hills <ArrowUpRight size={16}/></i></button></div><div className="more-destinations"><span>ALSO WITHIN REACH</span>{POPULAR_DESTINATIONS.slice(3).map(d=><button key={d.name} onClick={()=>chooseDestination(d)}>{d.name} <ArrowUpRight size={13}/></button>)}</div></section>
+      <section className="booking-callout"><div><div className="section-kicker">05 / LET'S GET YOU THERE</div><h2>Your next journey<br/><em>starts here.</em></h2><p>Share a few details and our team will help plan the right ride for you.</p></div><div className="booking-actions"><button className="button-gold" onClick={scrollBooking}>Request a journey <ArrowUpRight size={17}/></button><a href={wa+'?text='+encodeURIComponent('Hello Race Track Travels, I would like to enquire about a trip.')} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Chat on WhatsApp</a><a href={SITE_CONFIG.telHref}><Phone size={16}/> {SITE_CONFIG.phoneDisplay}</a></div></section>
+      <section id="booking" className="booking-section-wrap"><div className="booking-heading"><div className="section-kicker">PERSONAL JOURNEY PLANNING</div><h2>Where can we <em>take you?</em></h2><p>Send us your travel details. We will get back to you with a tailored quotation.</p></div><BookingSection prefill={bookingPrefill}/></section>
+    </main>
+    <Footer/>
+    <a className="floating-whatsapp" href={wa+'?text='+encodeURIComponent('Hello Race Track Travels, I would like to enquire about a trip.')} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle/><span>WhatsApp us</span></a>
+  </div>;
 }
