@@ -12,8 +12,8 @@ export const SITE_CONFIG = {
   phoneDigits: '919080128297',
   telHref: 'tel:+919080128297',
   whatsappBaseUrl: 'https://wa.me/919080128297',
-  heroImage: '/src/assets/images/hero_luxury_sedan_1798110210524.jpg',
-  destinationsBannerImage: '/src/assets/images/destinations_hills_1798110215236.jpg',
+  heroImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85',
+  destinationsBannerImage: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=85',
 } as const;
 
 export const NAV_LINKS = [
@@ -57,7 +57,7 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     summary:
       'Refined city and highway saloon engineered for smooth rides, quiet cabin insulation, and effortless maneuverability.',
     idealFor: 'Airport transfers, corporate travel, solo & couple trips',
-    image: '/src/assets/images/fleet_sedan_1798110211900.jpg',
+    image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=85',
     imageAlt: 'Pearl white executive sedan from the Race Track Travels fleet in Coimbatore',
   },
   {
@@ -69,7 +69,7 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     summary:
       'Commanding road stance, generous ground clearance, and composed suspension built for long highways and ghat climbs.',
     idealFor: 'Family outstation journeys, hill-station ascents, weekend getaways',
-    image: '/src/assets/images/fleet_suv_1798110214923.jpg',
+    image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85',
     imageAlt: 'Metallic dark grey touring SUV from the Race Track Travels fleet',
   },
   {
@@ -81,7 +81,7 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     summary:
       'Trusted long-distance touring MPV offering balanced legroom, dependable rear air-conditioning, and relaxed highway cruising.',
     idealFor: 'Family holidays, group pilgrimages, multi-day South India tours',
-    image: '/src/assets/images/fleet_innova_1798110214454.jpg',
+    image: 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1000&q=85',
     imageAlt: 'Champagne silver Innova multi-purpose touring vehicle parked in a dark slate courtyard',
   },
   {
@@ -93,7 +93,7 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     summary:
       'Our premier touring cabin with elevated interior finish, cushioned seating, and hushed ride comfort for discerning travellers.',
     idealFor: 'Executive delegations, luxury hill retreats, VIP airport pickups',
-    image: '/src/assets/images/fleet_innova_crysta_1798110216310.jpg',
+    image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=85',
     imageAlt: 'Obsidian black flagship Innova Crysta MPV parked under a warm gold-lit hotel portico',
   },
 ];
