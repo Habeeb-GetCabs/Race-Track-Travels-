@@ -1,0 +1,6 @@
+{
+  "name": "RACE TRACK TRAVELS – Premium Taxi Service in Coimbatore",
+  "description": "Premium chauffeur-driven taxi service in Coimbatore, Tamil Nadu for local rides, outstation cabs, one-way drops, airport transfers, hill-station trips, and holiday tours. Call +91 90801 28297.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
