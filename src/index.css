@@ -231,3 +231,25 @@ html,body,.site-shell{background:#fff!important;color:var(--rt-ink)}
   .brand-name small{font-size:7px!important;letter-spacing:.14em!important}
   .mobile-nav{top:76px!important;max-height:calc(100dvh - 76px)!important}
 }
+
+
+/* Fleet photos: show the complete vehicle image, centered without cropping */
+.fleet-photo{
+  height:auto!important;
+  aspect-ratio:4 / 3!important;
+  display:grid!important;
+  place-items:center!important;
+  background:#f3f5f8!important;
+}
+.fleet-photo img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:50% 50%!important;
+  transform:none!important;
+}
+.fleet-card:hover .fleet-photo img{transform:none!important}
+@media(max-width:700px){
+  .fleet-photo{height:auto!important;aspect-ratio:4 / 3!important}
+}
