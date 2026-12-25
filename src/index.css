@@ -253,3 +253,84 @@ html,body,.site-shell{background:#fff!important;color:var(--rt-ink)}
 @media(max-width:700px){
   .fleet-photo{height:auto!important;aspect-ratio:4 / 3!important}
 }
+
+
+/* Readability-first typography: comfortable for older and mobile readers */
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  font-size:17px!important;
+  line-height:1.7!important;
+  letter-spacing:normal;
+}
+p,li{
+  font-size:17px;
+  line-height:1.75;
+}
+.hero-content>p,.intro-copy p,.section-heading>p,
+.fleet-info>p,.service-card>p,.statement-band p,
+.booking-callout p{
+  font-size:18px!important;
+  line-height:1.8!important;
+}
+.eyebrow,.section-kicker,.fleet-category{
+  font-size:14px!important;
+  line-height:1.5!important;
+  letter-spacing:.12em!important;
+}
+.fleet-info h3,.service-card h3{
+  font-size:30px!important;
+  line-height:1.2!important;
+}
+.fleet-meta,.fleet-meta *{
+  font-size:16px!important;
+  line-height:1.65!important;
+}
+.desktop-nav a,.mobile-nav a,.mobile-nav button{
+  font-size:17px!important;
+  line-height:1.5!important;
+}
+.header-cta,.button-gold,.button-outline,.button-quiet,
+.mobile-bottom-cta,.booking-actions>a{
+  font-size:17px!important;
+  line-height:1.4!important;
+}
+.topline,.topline a{
+  font-size:14px!important;
+  line-height:1.5!important;
+}
+.trust-strip b{font-size:19px!important;line-height:1.4!important}
+.trust-strip small{font-size:16px!important;line-height:1.6!important}
+.mobile-policy-links a,.mobile-policy-links button{
+  font-size:16px!important;
+  line-height:1.6!important;
+}
+.policy-dialog p{font-size:17px!important;line-height:1.8!important}
+.more-destinations>span,.more-destinations button{font-size:16px!important}
+@media(max-width:700px){
+  body{font-size:17px!important;line-height:1.75!important}
+  p,li{font-size:17px;line-height:1.8}
+  .hero-content>p,.intro-copy p,.section-heading>p,
+  .fleet-info>p,.service-card>p,.statement-band p,
+  .booking-callout p{font-size:18px!important;line-height:1.8!important}
+  .hero h1{font-size:clamp(40px,11vw,54px)!important;line-height:1.04!important}
+  .section-heading h2,.intro-grid h2,.booking-heading h2,
+  .booking-callout h2,.statement-band h2{
+    font-size:clamp(30px,8vw,38px)!important;line-height:1.15!important
+  }
+  .fleet-info h3,.service-card h3{font-size:28px!important}
+  .fleet-category,.eyebrow,.section-kicker{font-size:14px!important}
+  .fleet-meta,.fleet-meta *{font-size:16px!important}
+  .mobile-nav a,.mobile-nav button{font-size:18px!important;padding-top:12px!important;padding-bottom:12px!important}
+  .hero-actions .button-gold,.mobile-bottom-cta{
+    font-size:16px!important;padding:14px 18px!important;min-height:52px!important
+  }
+  .floating-whatsapp{width:56px!important;height:56px!important}
+  .policy-dialog p{font-size:17px!important}
+}
+@media(max-width:380px){
+  .hero-actions .button-gold,.mobile-bottom-cta{font-size:15px!important;padding:13px 15px!important}
+  .brand-name{letter-spacing:.07em!important}
+}
