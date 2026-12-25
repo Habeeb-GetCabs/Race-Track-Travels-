@@ -34,7 +34,7 @@ interface SubmittedEnquiry {
 }
 
 const INPUT_BASE =
-  'w-full bg-[#0A0A0A] border border-[#2F2F2C] px-4 py-3 text-sm text-white placeholder-[#7C7971] focus:border-[#C8A45D] focus:outline-none transition-colors';
+  'w-full bg-[#0A0A0A] border border-[#D4DAE4] px-4 py-3 text-sm text-[#142B4A] placeholder-[#7C7971] focus:border-[#DF2434] focus:outline-none transition-colors';
 
 const INPUT_ERROR = 'border-[#E07A5F] focus:border-[#E07A5F]';
 
@@ -143,39 +143,39 @@ export function BookingSection({ prefill }: BookingSectionProps) {
     <section
       id="booking"
       aria-labelledby="booking-heading"
-      className="bg-[#080808] text-white py-20 sm:py-28"
+      className="bg-[#142B4A] text-[#142B4A] py-20 sm:py-28"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left column: Direct reservation guidance */}
           <div className="lg:col-span-5">
-            <p className="text-sm font-medium tracking-[0.12em] text-[#C8A45D] mb-3">
+            <p className="text-sm font-medium tracking-[0.12em] text-[#DF2434] mb-3">
               Booking Enquiry
             </p>
             <h2
               id="booking-heading"
-              className="font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1] font-semibold text-white"
+              className="font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1] font-semibold text-[#142B4A]"
               style={{ textWrap: 'balance' }}
             >
               Request Your Trip Quotation
             </h2>
-            <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#C9C5BC] max-w-md">
+            <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#667085] max-w-md">
               Complete the enquiry form with your route and travel date. On submission, your
               formatted booking request opens directly in WhatsApp addressed to our reservations
               desk.
             </p>
 
-            <div className="mt-10 space-y-6 pt-8 border-t border-[#242422]">
+            <div className="mt-10 space-y-6 pt-8 border-t border-[#E3E8EF]">
               <a
                 href={SITE_CONFIG.telHref}
                 className="flex items-start gap-4 group"
               >
-                <div className="w-11 h-11 shrink-0 border border-[#2F2F2C] group-hover:border-[#C8A45D] flex items-center justify-center text-[#C8A45D] transition-colors">
+                <div className="w-11 h-11 shrink-0 border border-[#D4DAE4] group-hover:border-[#DF2434] flex items-center justify-center text-[#DF2434] transition-colors">
                   <Phone className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <span className="block text-xs text-[#9E9A90]">Call Direct</span>
-                  <span className="mt-0.5 block text-lg font-medium text-white group-hover:text-[#C8A45D] transition-colors tabular-nums">
+                  <span className="block text-xs text-[#667085]">Call Direct</span>
+                  <span className="mt-0.5 block text-lg font-medium text-[#142B4A] group-hover:text-[#DF2434] transition-colors tabular-nums">
                     {SITE_CONFIG.phoneDisplay}
                   </span>
                 </div>
@@ -189,24 +189,24 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                 rel="noopener noreferrer"
                 className="flex items-start gap-4 group"
               >
-                <div className="w-11 h-11 shrink-0 border border-[#2F2F2C] group-hover:border-[#C8A45D] flex items-center justify-center text-[#C8A45D] transition-colors">
+                <div className="w-11 h-11 shrink-0 border border-[#D4DAE4] group-hover:border-[#DF2434] flex items-center justify-center text-[#DF2434] transition-colors">
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <span className="block text-xs text-[#9E9A90]">WhatsApp Reservations</span>
-                  <span className="mt-0.5 block text-lg font-medium text-white group-hover:text-[#C8A45D] transition-colors tabular-nums">
+                  <span className="block text-xs text-[#667085]">WhatsApp Reservations</span>
+                  <span className="mt-0.5 block text-lg font-medium text-[#142B4A] group-hover:text-[#DF2434] transition-colors tabular-nums">
                     {SITE_CONFIG.phoneDisplay}
                   </span>
                 </div>
               </a>
 
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 shrink-0 border border-[#2F2F2C] flex items-center justify-center text-[#C8A45D]">
+                <div className="w-11 h-11 shrink-0 border border-[#D4DAE4] flex items-center justify-center text-[#DF2434]">
                   <MapPin className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <span className="block text-xs text-[#9E9A90]">Operating Location</span>
-                  <span className="mt-0.5 block text-base font-medium text-white">
+                  <span className="block text-xs text-[#667085]">Operating Location</span>
+                  <span className="mt-0.5 block text-base font-medium text-[#142B4A]">
                     {SITE_CONFIG.locationLabel}
                   </span>
                 </div>
@@ -215,19 +215,19 @@ export function BookingSection({ prefill }: BookingSectionProps) {
           </div>
 
           {/* Right column: Enquiry form or confirmation state */}
-          <div className="lg:col-span-7 bg-[#111111] border border-[#262623] p-6 sm:p-10">
+          <div className="lg:col-span-7 bg-white border border-[#E3E8EF] p-6 sm:p-10">
             {submitted ? (
               <div className="space-y-6" role="status" aria-live="polite">
                 <div>
-                  <p className="text-xs font-medium tracking-[0.14em] text-[#C8A45D] mb-2">
+                  <p className="text-xs font-medium tracking-[0.14em] text-[#DF2434] mb-2">
                     Enquiry Ready for WhatsApp
                   </p>
-                  <h3 className="font-display text-3xl font-semibold text-white">
+                  <h3 className="font-display text-3xl font-semibold text-[#142B4A]">
                     Confirm &amp; Send Your Message
                   </h3>
-                  <p className="mt-2 text-sm text-[#C4C0B7] leading-relaxed">
+                  <p className="mt-2 text-sm text-[#667085] leading-relaxed">
                     Your booking enquiry has been formatted for{' '}
-                    <span className="text-white tabular-nums whitespace-nowrap">
+                    <span className="text-[#142B4A] tabular-nums whitespace-nowrap">
                       {SITE_CONFIG.phoneDisplay}
                     </span>
                     . If WhatsApp did not open automatically, use the button below to send it directly.
@@ -243,7 +243,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                     href={submitted.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#080808] bg-[#C8A45D] hover:bg-[#DAB873] transition-colors flex-1"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#142B4A] bg-[#DF2434] hover:bg-[#BD1828] transition-colors flex-1"
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />
                     <span>Open WhatsApp</span>
@@ -253,11 +253,11 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   <button
                     type="button"
                     onClick={handleCopyMessage}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-medium text-white border border-[#3A3A36] hover:border-[#C8A45D] transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-medium text-[#142B4A] border border-[#D4DAE4] hover:border-[#DF2434] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     {copied ? (
                       <>
-                        <Check className="w-4 h-4 text-[#C8A45D]" aria-hidden="true" />
+                        <Check className="w-4 h-4 text-[#DF2434]" aria-hidden="true" />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -269,18 +269,18 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   </button>
                 </div>
 
-                <div className="pt-4 border-t border-[#242422] flex flex-wrap items-center gap-6 text-sm">
+                <div className="pt-4 border-t border-[#E3E8EF] flex flex-wrap items-center gap-6 text-sm">
                   <button
                     type="button"
                     onClick={() => setSubmitted(null)}
-                    className="text-[#C8A45D] hover:text-[#DAB873] transition-colors cursor-pointer"
+                    className="text-[#DF2434] hover:text-[#BD1828] transition-colors cursor-pointer"
                   >
                     Edit Enquiry Details
                   </button>
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="text-[#A8A49B] hover:text-white transition-colors cursor-pointer"
+                    className="text-[#667085] hover:text-[#142B4A] transition-colors cursor-pointer"
                   >
                     Start New Enquiry
                   </button>
@@ -292,9 +292,9 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   <div>
                     <label
                       htmlFor="booking-customerName"
-                      className="block text-xs font-medium text-[#D6D3CB] mb-2"
+                      className="block text-xs font-medium text-[#344054] mb-2"
                     >
-                      Customer Name <span className="text-[#C8A45D]">*</span>
+                      Customer Name <span className="text-[#DF2434]">*</span>
                     </label>
                     <input
                       id="booking-customerName"
@@ -319,9 +319,9 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   <div>
                     <label
                       htmlFor="booking-mobileNumber"
-                      className="block text-xs font-medium text-[#D6D3CB] mb-2"
+                      className="block text-xs font-medium text-[#344054] mb-2"
                     >
-                      Mobile Number <span className="text-[#C8A45D]">*</span>
+                      Mobile Number <span className="text-[#DF2434]">*</span>
                     </label>
                     <input
                       id="booking-mobileNumber"
@@ -348,9 +348,9 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   <div>
                     <label
                       htmlFor="booking-pickupLocation"
-                      className="block text-xs font-medium text-[#D6D3CB] mb-2"
+                      className="block text-xs font-medium text-[#344054] mb-2"
                     >
-                      Pickup Location <span className="text-[#C8A45D]">*</span>
+                      Pickup Location <span className="text-[#DF2434]">*</span>
                     </label>
                     <input
                       id="booking-pickupLocation"
@@ -374,9 +374,9 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   <div>
                     <label
                       htmlFor="booking-dropLocation"
-                      className="block text-xs font-medium text-[#D6D3CB] mb-2"
+                      className="block text-xs font-medium text-[#344054] mb-2"
                     >
-                      Drop Location <span className="text-[#C8A45D]">*</span>
+                      Drop Location <span className="text-[#DF2434]">*</span>
                     </label>
                     <input
                       id="booking-dropLocation"
@@ -402,9 +402,9 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   <div>
                     <label
                       htmlFor="booking-journeyDate"
-                      className="block text-xs font-medium text-[#D6D3CB] mb-2"
+                      className="block text-xs font-medium text-[#344054] mb-2"
                     >
-                      Journey Date <span className="text-[#C8A45D]">*</span>
+                      Journey Date <span className="text-[#DF2434]">*</span>
                     </label>
                     <input
                       id="booking-journeyDate"
@@ -430,9 +430,9 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   <div>
                     <label
                       htmlFor="booking-tripType"
-                      className="block text-xs font-medium text-[#D6D3CB] mb-2"
+                      className="block text-xs font-medium text-[#344054] mb-2"
                     >
-                      Trip Type <span className="text-[#C8A45D]">*</span>
+                      Trip Type <span className="text-[#DF2434]">*</span>
                     </label>
                     <select
                       id="booking-tripType"
@@ -443,7 +443,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                       className={INPUT_BASE}
                     >
                       {TRIP_TYPE_OPTIONS.map((option) => (
-                        <option key={option} value={option} className="bg-[#111111] text-white">
+                        <option key={option} value={option} className="bg-white text-[#142B4A]">
                           {option}
                         </option>
                       ))}
@@ -453,9 +453,9 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   <div>
                     <label
                       htmlFor="booking-vehiclePreference"
-                      className="block text-xs font-medium text-[#D6D3CB] mb-2"
+                      className="block text-xs font-medium text-[#344054] mb-2"
                     >
-                      Vehicle Preference <span className="text-[#C8A45D]">*</span>
+                      Vehicle Preference <span className="text-[#DF2434]">*</span>
                     </label>
                     <select
                       id="booking-vehiclePreference"
@@ -468,7 +468,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                       className={INPUT_BASE}
                     >
                       {VEHICLE_OPTIONS.map((option) => (
-                        <option key={option} value={option} className="bg-[#111111] text-white">
+                        <option key={option} value={option} className="bg-white text-[#142B4A]">
                           {option}
                         </option>
                       ))}
@@ -479,7 +479,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                 <div>
                   <label
                     htmlFor="booking-additionalRequirements"
-                    className="block text-xs font-medium text-[#D6D3CB] mb-2"
+                    className="block text-xs font-medium text-[#344054] mb-2"
                   >
                     Additional Requirements <span className="text-[#7C7971]">(optional)</span>
                   </label>
@@ -497,12 +497,12 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-semibold text-[#080808] bg-[#C8A45D] hover:bg-[#DAB873] transition-colors cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-semibold text-[#142B4A] bg-[#DF2434] hover:bg-[#BD1828] transition-colors cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4 stroke-[2]" aria-hidden="true" />
                     <span>Send Enquiry via WhatsApp</span>
                   </button>
-                  <p className="mt-3 text-xs text-[#9E9A90] text-center">
+                  <p className="mt-3 text-xs text-[#667085] text-center">
                     No payment is collected here. You will receive a direct quotation on WhatsApp.
                   </p>
                 </div>
