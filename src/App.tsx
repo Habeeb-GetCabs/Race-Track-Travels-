@@ -14,10 +14,55 @@ const photo = {
 };
 const wa = SITE_CONFIG.whatsappBaseUrl;
 const nav = [{label:'Our story',href:'#about'},{label:'Our fleet',href:'#fleet'},{label:'Experiences',href:'#services'},{label:'Destinations',href:'#destinations'}];
+const policyPages = [
+  {title:'Terms & Conditions', paragraphs:[
+    'These terms apply to enquiries and taxi bookings made with Race Track Travels. A booking is confirmed only after the trip details, vehicle, fare or fare basis, pickup arrangements and any advance-payment requirement have been agreed with our team.',
+    'The customer should provide accurate pickup, drop-off, travel-date, passenger and contact details, and should inform us in advance about material changes. Vehicle availability, route conditions and journey duration may affect the final arrangement.',
+    'The applicable fare and any tolls, parking, permits, waiting, hill-route or other additional charges will be explained or agreed for the particular trip. Do not assume that an online estimate is a final confirmed quotation.',
+    'Passengers are expected to behave respectfully, follow applicable safety instructions and take care of the vehicle. Any damage or exceptional cleaning caused during a trip may be discussed with the customer based on the circumstances.',
+    'Race Track Travels may need to adjust or decline a booking where a vehicle is unavailable, information is inaccurate, road or weather conditions make travel unsafe, or circumstances beyond reasonable control prevent service. We will communicate material changes as soon as reasonably possible.'
+  ]},
+  {title:'Cancellation Policy', paragraphs:[
+    'Please contact Race Track Travels as early as possible if you need to cancel or change a booking. You can call or WhatsApp the contact number shown on this website.',
+    'There is no fixed automatic late-cancellation fee. If a cancellation charge is appropriate, it will be considered case by case, taking into account the booking details, notice given, vehicle or driver already arranged, distance travelled for pickup and any unavoidable costs incurred.',
+    'Any applicable cancellation charge will be explained to the customer before it is collected. No-show situations and last-minute changes will also be reviewed individually rather than charged under a blanket fixed fee.',
+    'If Race Track Travels cancels a confirmed trip, we will inform the customer and discuss an appropriate alternative or the return of any advance paid for the cancelled service.'
+  ]},
+  {title:'Refund Policy', paragraphs:[
+    'Refunds apply to amounts actually paid to Race Track Travels for a booking. Where a trip is cancelled, shortened, changed or not provided, the refund or adjustment will be assessed using the booking confirmation and the circumstances of that case.',
+    'Any agreed cancellation charge or documented unavoidable cost may be deducted only where it has been explained to the customer. The remaining eligible amount, if any, will be communicated to the customer.',
+    'Where payment was made online, an approved refund will normally be sent through the original payment method or another mutually agreed traceable method. The time for the credit to appear can depend on the payment provider or bank; we will share the available transaction reference when applicable.',
+    'For payments made directly to the driver, please contact Race Track Travels with the trip details and payment information so the matter can be reviewed. Please retain any payment confirmation or receipt.'
+  ]},
+  {title:'Privacy Policy', paragraphs:[
+    'Race Track Travels may receive information that you choose to provide when you contact us or request a booking, such as your name, phone number, pickup and drop-off locations, travel date, passenger or vehicle preferences and trip-related messages.',
+    'We use this information to respond to enquiries, coordinate and provide taxi services, communicate booking changes, handle payments or refunds, and address customer support matters.',
+    'Information may be shared with the driver or service personnel who need the relevant trip details to fulfil your booking, and with communication, payment or technical providers where needed to operate the service. We do not offer customer contact details for sale.',
+    'Please avoid sending sensitive personal information unless it is genuinely needed for your booking. You may contact us using the details on this website to ask about information associated with your enquiry or booking.',
+    'We take reasonable steps to protect booking information, but no internet transmission or electronic storage method can be guaranteed to be completely secure.'
+  ]},
+  {title:'Payment Policy', paragraphs:[
+    'Payment is generally made directly to the driver at the end of the trip, unless another arrangement is agreed when the booking is confirmed.',
+    'An online advance payment may also be accepted for a booking where this is offered and agreed in advance. The amount of the advance, payment method and any remaining balance should be confirmed with our team before payment.',
+    'Where an advance has been paid, the balance is normally payable to the driver after the trip, unless a different arrangement is confirmed. Please keep the payment confirmation for reference.',
+    'Any additional trip charges, such as tolls, parking, permits, waiting or route-related charges, should be clarified as part of the booking or when the circumstances arise.'
+  ]},
+  {title:'Cookie Policy', paragraphs:[
+    'This website may use essential browser storage or cookies needed for basic website operation, and may use analytics or other third-party tools if those tools are enabled on the site.',
+    'Cookies or similar technologies, where used, can help remember basic preferences, understand website usage or support embedded services. Third-party services may set their own technologies under their respective privacy terms.',
+    'You can manage or delete cookies through your browser settings. Blocking some cookies may affect how parts of the website work.'
+  ]},
+  {title:'Contact & Grievance Policy', paragraphs:[
+    'For booking questions, service concerns, cancellation or refund requests, please contact Race Track Travels by phone or WhatsApp using the number displayed on this website: +91 90801 28297.',
+    'Please include your name, booking or trip date, pickup and drop details, and a short description of the issue. Do not send payment card details, passwords or one-time passcodes.',
+    'We will review the information provided and respond as reasonably practicable. If further details are required, our team may contact you using the phone number supplied with your enquiry.',
+    'Business address: 17A/38A, R.K.K Nagar, Neelikonampalayam, Coimbatore, Tamil Nadu 641033.'
+  ]}
+];
 
 export default function App() {
   const [bookingPrefill,setBookingPrefill]=useState<BookingPrefill|null>(null);
-  const [menuOpen,setMenuOpen]=useState(false);
+  const [menuOpen,setMenuOpen]=useState(false);\n  const [activePolicy,setActivePolicy]=useState<typeof policyPages[number]|null>(null);
   const scrollBooking=()=>document.getElementById('booking')?.scrollIntoView({behavior:'smooth'});
   const chooseVehicle=(vehicle:VehicleOption)=>{setBookingPrefill({vehiclePreference:vehicle,nonce:Date.now()});scrollBooking();};
   const chooseService=(tripType:TripTypeOption)=>{setBookingPrefill({tripType,nonce:Date.now()});scrollBooking();};
@@ -30,7 +75,7 @@ export default function App() {
       <button className="header-cta" onClick={scrollBooking}>Book a taxi <ArrowUpRight size={16}/></button>
       <button className="mobile-menu" aria-label="Toggle menu" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button>
     </header>
-    {menuOpen&&<nav className="mobile-nav">{nav.map(n=><a key={n.href} href={n.href} onClick={()=>setMenuOpen(false)}>{n.label}</a>)}<details className="mobile-policy-menu"><summary>Policies <span>＋</span></summary><div className="mobile-policy-links"><span>Terms &amp; Conditions</span><span>Cancellation Policy</span><span>Refund Policy</span><span>Privacy Policy</span><span>Payment Policy</span><span>Cookie Policy</span><span>Contact &amp; Grievance Policy</span></div></details><button onClick={()=>{setMenuOpen(false);scrollBooking();}}>Plan your journey</button></nav>}
+    {menuOpen&&<nav className="mobile-nav">{nav.map(n=><a key={n.href} href={n.href} onClick={()=>setMenuOpen(false)}>{n.label}</a>)}<details className="mobile-policy-menu"><summary>Policies <span>＋</span></summary><div className="mobile-policy-links">{policyPages.map(policy=><button type="button" key={policy.title} onClick={()=>{setActivePolicy(policy);setMenuOpen(false);}}>{policy.title}</button>)}</div></details><button onClick={()=>{setMenuOpen(false);scrollBooking();}}>Plan your journey</button></nav>}
     <main>
       <section className="hero" style={{backgroundImage:'linear-gradient(90deg,rgba(5,7,8,.91) 0%,rgba(5,7,8,.68) 43%,rgba(5,7,8,.12) 100%),linear-gradient(0deg,rgba(5,7,8,.55),transparent 38%),url('+photo.hero+')'}}>
         <div className="hero-content"><div className="eyebrow"><span/> COIMBATORE'S TRUSTED TAXI SERVICE</div><h1>Your journey.<br/><em>Made comfortable.</em></h1><p>Reliable local rides, outstation trips and sightseeing tours from Coimbatore. Travel comfortably with Race Track Travels.</p><div className="hero-actions"><a className="button-gold" href={SITE_CONFIG.telHref}><Phone size={17}/> {SITE_CONFIG.phoneDisplay}</a><a className="button-quiet" href={SITE_CONFIG.telHref}><Phone size={16}/> Call Race Track Travels</a></div><div className="hero-foot"><span><MapPin size={14}/> BASED IN COIMBATORE</span><span>LOCAL · OUTSTATION · EXPERIENCES</span></div></div>
@@ -52,7 +97,7 @@ export default function App() {
       <section className="booking-callout"><div><div className="section-kicker">05 / LET'S GET YOU THERE</div><h2>Need a taxi?<br/><em>Let's get you there.</em></h2><p>Share your pickup, destination and travel date. We'll help with your booking.</p></div><div className="booking-actions"><button className="button-gold" onClick={scrollBooking}>Request a journey <ArrowUpRight size={17}/></button><a href={wa+'?text='+encodeURIComponent('Hello Race Track Travels, I would like to enquire about a trip.')} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Chat on WhatsApp</a><a href={SITE_CONFIG.telHref}><Phone size={16}/> {SITE_CONFIG.phoneDisplay}</a></div></section>
       <section id="booking" className="booking-section-wrap"><div className="booking-heading"><div className="section-kicker">QUICK & EASY TAXI BOOKING</div><h2>Where would you like to <em>go?</em></h2><p>Send us your travel details. We will get back to you with a tailored quotation.</p></div><BookingSection prefill={bookingPrefill}/></section>
     </main>
-    <Footer/>
+    <Footer/>\n    {activePolicy&&<div className="policy-overlay" role="dialog" aria-modal="true" aria-labelledby="policy-title" onClick={()=>setActivePolicy(null)}><section className="policy-dialog" onClick={event=>event.stopPropagation()}><button className="policy-close" type="button" aria-label="Close policy" onClick={()=>setActivePolicy(null)}>×</button><div className="section-kicker">RACE TRACK TRAVELS / CUSTOMER POLICIES</div><h2 id="policy-title">{activePolicy.title}</h2>{activePolicy.paragraphs.map((paragraph,index)=><p key={index}>{paragraph}</p>)}<p className="policy-updated">For questions, call or WhatsApp +91 90801 28297.</p></section></div>}
     <a className="mobile-bottom-cta" href={SITE_CONFIG.telHref}><Phone size={19}/> Call {SITE_CONFIG.phoneDisplay}</a>
     <a className="floating-whatsapp" href={wa+'?text='+encodeURIComponent('Hello Race Track Travels, I would like to enquire about a trip.')} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle/><span>WhatsApp us</span></a>
   </div>;
