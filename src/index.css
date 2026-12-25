@@ -378,12 +378,12 @@ p,li{
 @media(max-width:700px){
   .booking-panel{padding:26px 0!important}
   .booking-panel .max-w-7xl{padding-left:0!important;padding-right:0!important}
-  .booking-panel .grid.grid-cols-1.lg\\:grid-cols-12{gap:22px!important}
-  .booking-panel .lg\\:col-span-5,.booking-panel .lg\\:col-span-7{grid-column:span 1 / span 1!important}
-  .booking-panel .lg\\:col-span-5>p:first-child{margin-bottom:6px!important}
-  .booking-panel .lg\\:col-span-5>p:nth-child(3){margin-top:8px!important}
-  .booking-panel .lg\\:col-span-5>div{margin-top:16px!important;padding-top:14px!important;gap:12px!important}
-  .booking-panel .lg\\:col-span-7{padding:18px!important}
+  .booking-panel > div > .grid{gap:22px!important}
+  .booking-panel > div > .grid > div{grid-column:span 1 / span 1!important}
+  .booking-panel > div > .grid > div:first-child>p:first-child{margin-bottom:6px!important}
+  .booking-panel > div > .grid > div:first-child>p:nth-child(3){margin-top:8px!important}
+  .booking-panel > div > .grid > div:first-child>div{margin-top:16px!important;padding-top:14px!important;gap:12px!important}
+  .booking-panel > div > .grid > div:last-child{padding:18px!important}
   .booking-panel .grid.grid-cols-1.sm\\:grid-cols-2,
   .booking-panel .grid.grid-cols-1.sm\\:grid-cols-3{gap:14px!important}
   .booking-panel form{gap:14px!important}
