@@ -62,7 +62,8 @@ const policyPages = [
 
 export default function App() {
   const [bookingPrefill,setBookingPrefill]=useState<BookingPrefill|null>(null);
-  const [menuOpen,setMenuOpen]=useState(false);\n  const [activePolicy,setActivePolicy]=useState<typeof policyPages[number]|null>(null);
+  const [menuOpen,setMenuOpen]=useState(false);
+  const [activePolicy,setActivePolicy]=useState<typeof policyPages[number]|null>(null);
   const scrollBooking=()=>document.getElementById('booking')?.scrollIntoView({behavior:'smooth'});
   const chooseVehicle=(vehicle:VehicleOption)=>{setBookingPrefill({vehiclePreference:vehicle,nonce:Date.now()});scrollBooking();};
   const chooseService=(tripType:TripTypeOption)=>{setBookingPrefill({tripType,nonce:Date.now()});scrollBooking();};
