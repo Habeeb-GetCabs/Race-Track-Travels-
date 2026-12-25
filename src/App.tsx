@@ -25,12 +25,12 @@ export default function App() {
   return <div className="site-shell">
     <div className="topline"><span>COIMBATORE TAXI & TRAVEL SERVICES</span><span>COIMBATORE · TAMIL NADU</span><a href={SITE_CONFIG.telHref}><Phone size={13}/> {SITE_CONFIG.phoneDisplay}</a></div>
     <header className="site-header">
-      <a href="#" className="brand-lockup" aria-label="Race Track Travels home"><span className="brand-mark">RT<span>✦</span></span><span className="brand-name">RACE TRACK <b>TRAVELS</b><small>YOUR RIDE. YOUR ROUTE.</small></span></a>
+      <a href="#" className="brand-lockup" aria-label="Race Track Travels home"><span className="brand-mark brand-mark-rpt">RPT<span>✦</span></span><span className="brand-name">RACE TRACK <b>TRAVELS</b><small>YOUR RIDE. YOUR ROUTE.</small></span></a>
       <nav className="desktop-nav">{nav.map(n=><a key={n.href} href={n.href}>{n.label}</a>)}</nav>
       <button className="header-cta" onClick={scrollBooking}>Book a taxi <ArrowUpRight size={16}/></button>
       <button className="mobile-menu" aria-label="Toggle menu" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button>
     </header>
-    {menuOpen&&<nav className="mobile-nav">{nav.map(n=><a key={n.href} href={n.href} onClick={()=>setMenuOpen(false)}>{n.label}</a>)}<button onClick={()=>{setMenuOpen(false);scrollBooking();}}>Plan your journey</button></nav>}
+    {menuOpen&&<nav className="mobile-nav">{nav.map(n=><a key={n.href} href={n.href} onClick={()=>setMenuOpen(false)}>{n.label}</a>)}<details className="mobile-policy-menu"><summary>Policies <span>＋</span></summary><div className="mobile-policy-links"><a href="#policies">Terms &amp; Conditions</a><a href="#policies">Cancellation Policy</a><a href="#policies">Refund Policy</a><a href="#policies">Privacy Policy</a><a href="#policies">Payment Policy</a><a href="#policies">Cookie Policy</a><a href="#policies">Contact &amp; Grievance Policy</a></div></details><button onClick={()=>{setMenuOpen(false);scrollBooking();}}>Plan your journey</button></nav>}
     <main>
       <section className="hero" style={{backgroundImage:'linear-gradient(90deg,rgba(5,7,8,.91) 0%,rgba(5,7,8,.68) 43%,rgba(5,7,8,.12) 100%),linear-gradient(0deg,rgba(5,7,8,.55),transparent 38%),url('+photo.hero+')'}}>
         <div className="hero-content"><div className="eyebrow"><span/> COIMBATORE'S TRUSTED TAXI SERVICE</div><h1>Your journey.<br/><em>Made comfortable.</em></h1><p>Reliable local rides, outstation trips and sightseeing tours from Coimbatore. Travel comfortably with Race Track Travels.</p><div className="hero-actions"><a className="button-gold" href={SITE_CONFIG.telHref}><Phone size={17}/> {SITE_CONFIG.phoneDisplay}</a><a className="button-quiet" href={SITE_CONFIG.telHref}><Phone size={16}/> Call Race Track Travels</a></div><div className="hero-foot"><span><MapPin size={14}/> BASED IN COIMBATORE</span><span>LOCAL · OUTSTATION · EXPERIENCES</span></div></div>
