@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Replace placeholder URL with your production domain before launch
-Sitemap: https://racetracktravels.example.com/sitemap.xml
+Sitemap: https://racetracktravels.com/sitemap.xml
