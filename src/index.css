@@ -147,3 +147,13 @@ html,body,.site-shell{background:#fff!important;color:var(--rt-ink)}
 .floating-whatsapp{background:#1f9d65!important;color:#fff!important;border-radius:999px!important;box-shadow:0 8px 24px #0b57354a!important}
 .mobile-bottom-cta{background:var(--rt-red)!important;border-color:var(--rt-red)!important;color:#fff!important;border-radius:999px!important}
 @media(max-width:700px){.mobile-nav{top:106px}.hero{background-position:60% center!important}.hero:before{background:linear-gradient(90deg,rgba(13,35,62,.86),rgba(13,35,62,.42))}.fleet-card{border-radius:10px!important}}
+
+/* RPT brand monogram and compact policy navigation */
+.brand-mark-rpt{font-family:Georgia,'Times New Roman',serif!important;font-weight:900!important;font-style:italic!important;letter-spacing:-.13em!important;font-size:29px!important;line-height:1!important;padding-right:5px!important;text-shadow:1px 2px 0 rgba(20,43,74,.12)!important}
+.brand-mark-rpt span{font-family:Arial,sans-serif!important;font-style:normal!important;letter-spacing:0!important;margin-left:5px!important;color:var(--rt-red)!important}
+.mobile-policy-menu{border-top:1px solid rgba(20,43,74,.12);border-bottom:1px solid rgba(20,43,74,.12);padding:13px 0;color:var(--rt-navy)}
+.mobile-policy-menu summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-weight:700}
+.mobile-policy-menu summary::-webkit-details-marker{display:none}
+.mobile-policy-menu[open] summary span{transform:rotate(45deg)}
+.mobile-policy-links{display:grid;gap:0;padding:8px 0 2px 13px}
+.mobile-policy-links a{padding:9px 0;font-size:.92em;color:var(--rt-navy);text-decoration:none}
