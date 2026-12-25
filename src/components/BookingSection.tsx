@@ -34,7 +34,7 @@ interface SubmittedEnquiry {
 }
 
 const INPUT_BASE =
-  'w-full bg-[#0A0A0A] border border-[#D4DAE4] px-4 py-3 text-sm text-[#142B4A] placeholder-[#7C7971] focus:border-[#DF2434] focus:outline-none transition-colors';
+  'w-full bg-white border border-[#C9D2DF] px-4 py-3.5 text-base text-[#142B4A] placeholder-[#7C8798] focus:border-[#DF2434] focus:outline-none transition-colors';
 
 const INPUT_ERROR = 'border-[#E07A5F] focus:border-[#E07A5F]';
 
@@ -143,10 +143,10 @@ export function BookingSection({ prefill }: BookingSectionProps) {
     <section
       id="booking"
       aria-labelledby="booking-heading"
-      className="bg-[#142B4A] text-[#142B4A] py-20 sm:py-28"
+      className="booking-panel bg-[#F5F7FA] text-[#142B4A] py-12 sm:py-16"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left column: Direct reservation guidance */}
           <div className="lg:col-span-5">
             <p className="text-sm font-medium tracking-[0.12em] text-[#DF2434] mb-3">
@@ -159,13 +159,13 @@ export function BookingSection({ prefill }: BookingSectionProps) {
             >
               Request Your Trip Quotation
             </h2>
-            <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#667085] max-w-md">
+            <p className="mt-3 text-base leading-relaxed text-[#536176] max-w-md">
               Complete the enquiry form with your route and travel date. On submission, your
               formatted booking request opens directly in WhatsApp addressed to our reservations
               desk.
             </p>
 
-            <div className="mt-10 space-y-6 pt-8 border-t border-[#E3E8EF]">
+            <div className="mt-6 space-y-4 pt-5 border-t border-[#D8DFE9]">
               <a
                 href={SITE_CONFIG.telHref}
                 className="flex items-start gap-4 group"
@@ -174,8 +174,8 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                   <Phone className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <span className="block text-xs text-[#667085]">Call Direct</span>
-                  <span className="mt-0.5 block text-lg font-medium text-[#142B4A] group-hover:text-[#DF2434] transition-colors tabular-nums">
+                  <span className="block text-sm text-[#536176]">Call Direct</span>
+                  <span className="mt-0.5 block text-base font-semibold text-[#142B4A] group-hover:text-[#DF2434] transition-colors tabular-nums">
                     {SITE_CONFIG.phoneDisplay}
                   </span>
                 </div>
@@ -287,12 +287,12 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
                       htmlFor="booking-customerName"
-                      className="block text-xs font-medium text-[#344054] mb-2"
+                      className="block text-sm font-semibold text-[#344054] mb-1.5"
                     >
                       Customer Name <span className="text-[#DF2434]">*</span>
                     </label>
@@ -416,7 +416,7 @@ export function BookingSection({ prefill }: BookingSectionProps) {
                       onChange={(e) => updateField('journeyDate', e.target.value)}
                       aria-invalid={Boolean(errors.journeyDate)}
                       aria-describedby={errors.journeyDate ? 'err-journeyDate' : undefined}
-                      className={`${INPUT_BASE} tabular-nums [color-scheme:dark] ${
+                      className={`${INPUT_BASE} tabular-nums [color-scheme:light] ${
                         errors.journeyDate ? INPUT_ERROR : ''
                       }`}
                     />
