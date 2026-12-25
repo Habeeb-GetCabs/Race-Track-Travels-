@@ -76,6 +76,15 @@ export function Footer() {
                 <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#F04452]" aria-hidden="true" />
                 <span>17A/38A, R.K.K Nagar, Neelikonampalayam, Tamil Nadu 641033</span>
               </li>
+              <li>
+                <a
+                  href="tel:+918190029119"
+                  className="inline-flex items-center gap-2.5 text-white hover:text-[#F04452] transition-colors tabular-nums"
+                >
+                  <Phone className="w-4 h-4 text-[#F04452]" aria-hidden="true" />
+                  <span>+91 81900 29119</span>
+                </a>
+              </li>
             </ul>
           </div>
         </div>
