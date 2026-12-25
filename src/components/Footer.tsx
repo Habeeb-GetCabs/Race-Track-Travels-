@@ -59,6 +59,15 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href="tel:+918190029119"
+                  className="inline-flex items-center gap-2.5 text-white hover:text-[#C8A45D] transition-colors tabular-nums"
+                >
+                  <Phone className="w-4 h-4 text-[#C8A45D]" aria-hidden="true" />
+                  <span>+91 81900 29119</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href={buildWhatsAppUrl(
                     `Hello ${SITE_CONFIG.brandName}, I would like to enquire about a taxi.`
                   )}
@@ -73,6 +82,10 @@ export function Footer() {
               <li className="inline-flex items-center gap-2.5 text-[#A8A49B]">
                 <MapPin className="w-4 h-4 text-[#C8A45D]" aria-hidden="true" />
                 <span>{SITE_CONFIG.locationLabel}</span>
+              </li>
+              <li className="flex items-start gap-2.5 text-[#A8A49B]">
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#C8A45D]" aria-hidden="true" />
+                <span>17A/38A, R.K.K Nagar, Neelikonampalayam, Tamil Nadu 641033</span>
               </li>
             </ul>
           </div>
