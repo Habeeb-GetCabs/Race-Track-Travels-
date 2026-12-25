@@ -18,8 +18,7 @@ export function Footer() {
               {SITE_CONFIG.brandName}
             </a>
             <p className="mt-4 text-sm leading-relaxed text-[#CBD5E1] max-w-sm">
-              Private taxi and travel service based in Coimbatore, Tamil Nadu—serving local city
-              rides, airport transfers, outstation routes, one-way drops, and hill-station tours.
+              Taxi service based in Coimbatore, Tamil Nadu—offering local rides, airport transfers, outstation trips, one-way drops and sightseeing tours.
             </p>
           </div>
 
