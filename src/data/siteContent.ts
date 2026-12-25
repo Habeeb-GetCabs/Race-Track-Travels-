@@ -51,25 +51,25 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
   {
     id: 'sedan',
     name: 'Sedan',
-    category: 'Executive Comfort',
+    category: 'Dzire · Executive Comfort',
     passengers: 'Up to 4 passengers',
     luggage: '2–3 standard bags',
     summary:
       'Refined city and highway saloon engineered for smooth rides, quiet cabin insulation, and effortless maneuverability.',
     idealFor: 'Airport transfers, corporate travel, solo & couple trips',
-    image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=85',
+    image: '/dzire-2026.png',
     imageAlt: 'Pearl white executive sedan from the Race Track Travels fleet in Coimbatore',
   },
   {
     id: 'suv',
     name: 'SUV',
-    category: 'All-Road Touring',
+    category: 'Ertiga · All-Road Touring',
     passengers: 'Up to 6 passengers',
     luggage: '3–4 bags',
     summary:
       'Commanding road stance, generous ground clearance, and composed suspension built for long highways and ghat climbs.',
     idealFor: 'Family outstation journeys, hill-station ascents, weekend getaways',
-    image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85',
+    image: '/ertiga-2026.png',
     imageAlt: 'Metallic dark grey touring SUV from the Race Track Travels fleet',
   },
   {
@@ -81,7 +81,7 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     summary:
       'Trusted long-distance touring MPV offering balanced legroom, dependable rear air-conditioning, and relaxed highway cruising.',
     idealFor: 'Family holidays, group pilgrimages, multi-day South India tours',
-    image: 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1000&q=85',
+    image: '/innova.png',
     imageAlt: 'Champagne silver Innova multi-purpose touring vehicle parked in a dark slate courtyard',
   },
   {
@@ -93,7 +93,7 @@ export const FLEET_VEHICLES: FleetVehicle[] = [
     summary:
       'Our premier touring cabin with elevated interior finish, cushioned seating, and hushed ride comfort for discerning travellers.',
     idealFor: 'Executive delegations, luxury hill retreats, VIP airport pickups',
-    image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=85',
+    image: '/innova-crysta.png',
     imageAlt: 'Obsidian black flagship Innova Crysta MPV parked under a warm gold-lit hotel portico',
   },
 ];
