@@ -46,6 +46,7 @@ export default function App() {
       <section id="booking" className="booking-section-wrap"><div className="booking-heading"><div className="section-kicker">PERSONAL JOURNEY PLANNING</div><h2>Where can we <em>take you?</em></h2><p>Send us your travel details. We will get back to you with a tailored quotation.</p></div><BookingSection prefill={bookingPrefill}/></section>
     </main>
     <Footer/>
+    <button className="mobile-bottom-cta" onClick={scrollBooking}>Plan your journey <ArrowUpRight size={19}/></button>
     <a className="floating-whatsapp" href={wa+'?text='+encodeURIComponent('Hello Race Track Travels, I would like to enquire about a trip.')} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle/><span>WhatsApp us</span></a>
   </div>;
 }
