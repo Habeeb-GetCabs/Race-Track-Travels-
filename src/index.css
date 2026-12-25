@@ -388,3 +388,8 @@ p,li{
   .booking-panel .grid.grid-cols-1.sm\\:grid-cols-3{gap:14px!important}
   .booking-panel form{gap:14px!important}
 }
+
+
+/* Remove legacy top contact strip and numeric service markers */
+.topline{display:none!important}
+.service-top>span:first-child{display:none!important}
