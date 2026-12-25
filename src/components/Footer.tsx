@@ -56,17 +56,7 @@ export function Footer() {
                   <Phone className="w-4 h-4 text-[#F04452]" aria-hidden="true" />
                   <span>{SITE_CONFIG.phoneDisplay}</span>
                 </a>
-              </li>
-              <li>
-                <a
-                  href="tel:+918190029119"
-                  className="inline-flex items-center gap-2.5 text-white hover:text-[#F04452] transition-colors tabular-nums"
-                >
-                  <Phone className="w-4 h-4 text-[#F04452]" aria-hidden="true" />
-                  <span>+91 81900 29119</span>
-                </a>
-              </li>
-              <li>
+              </li><li>
                 <a
                   href={buildWhatsAppUrl(
                     `Hello ${SITE_CONFIG.brandName}, I would like to enquire about a taxi.`
