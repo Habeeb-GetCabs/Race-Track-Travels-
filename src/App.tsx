@@ -33,7 +33,7 @@ export default function App() {
     {menuOpen&&<nav className="mobile-nav">{nav.map(n=><a key={n.href} href={n.href} onClick={()=>setMenuOpen(false)}>{n.label}</a>)}<button onClick={()=>{setMenuOpen(false);scrollBooking();}}>Plan your journey</button></nav>}
     <main>
       <section className="hero" style={{backgroundImage:'linear-gradient(90deg,rgba(5,7,8,.91) 0%,rgba(5,7,8,.68) 43%,rgba(5,7,8,.12) 100%),linear-gradient(0deg,rgba(5,7,8,.55),transparent 38%),url('+photo.hero+')'}}>
-        <div className="hero-content"><div className="eyebrow"><span/> THE ART OF ARRIVING</div><h1>Every mile.<br/><em>Made memorable.</em></h1><p>Thoughtful journeys, trusted chauffeurs and the freedom to travel at your own pace. Discover South India with Race Track Travels.</p><div className="hero-actions"><button className="button-gold" onClick={scrollBooking}>Plan your journey <ArrowUpRight size={17}/></button><a className="button-quiet" href={SITE_CONFIG.telHref}><Phone size={16}/> Speak to our team</a></div><div className="hero-foot"><span><MapPin size={14}/> BASED IN COIMBATORE</span><span>LOCAL · OUTSTATION · EXPERIENCES</span></div></div>
+        <div className="hero-content"><div className="eyebrow"><span/> THE ART OF ARRIVING</div><h1>Every mile.<br/><em>Made memorable.</em></h1><p>Thoughtful journeys, trusted chauffeurs and the freedom to travel at your own pace. Discover South India with Race Track Travels.</p><div className="hero-actions"><a className="button-gold" href={SITE_CONFIG.telHref}><Phone size={17}/> {SITE_CONFIG.phoneDisplay}</a><a className="button-quiet" href={SITE_CONFIG.telHref}><Phone size={16}/> Speak to our team</a></div><div className="hero-foot"><span><MapPin size={14}/> BASED IN COIMBATORE</span><span>LOCAL · OUTSTATION · EXPERIENCES</span></div></div>
         <div className="hero-index"><span>01</span><i/> A BETTER WAY TO GO</div>
       </section>
       <section className="trust-strip"><div><span className="trust-icon"><ShieldCheck/></span><p><b>Travel with confidence</b><small>Professional, courteous chauffeurs</small></p></div><div><span className="trust-icon"><CarFront/></span><p><b>Comfort in every class</b><small>A considered choice of vehicles</small></p></div><div><span className="trust-icon"><Clock3/></span><p><b>Your time matters</b><small>Pickups planned around you</small></p></div><div><span className="trust-icon"><MessageCircle/></span><p><b>Personal assistance</b><small>Direct booking by call or WhatsApp</small></p></div></section>
@@ -46,7 +46,7 @@ export default function App() {
       <section id="booking" className="booking-section-wrap"><div className="booking-heading"><div className="section-kicker">PERSONAL JOURNEY PLANNING</div><h2>Where can we <em>take you?</em></h2><p>Send us your travel details. We will get back to you with a tailored quotation.</p></div><BookingSection prefill={bookingPrefill}/></section>
     </main>
     <Footer/>
-    <button className="mobile-bottom-cta" onClick={scrollBooking}>Plan your journey <ArrowUpRight size={19}/></button>
+    <a className="mobile-bottom-cta" href={SITE_CONFIG.telHref}><Phone size={19}/> Call {SITE_CONFIG.phoneDisplay}</a>
     <a className="floating-whatsapp" href={wa+'?text='+encodeURIComponent('Hello Race Track Travels, I would like to enquire about a trip.')} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle/><span>WhatsApp us</span></a>
   </div>;
 }
