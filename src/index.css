@@ -87,3 +87,63 @@
   .site-shell{padding-bottom:65px}
 }
 @media(max-width:380px){.hero-actions .button-gold{padding:12px 15px;font-size:11px}.mobile-bottom-cta{padding:11px 15px;font-size:11px}}
+
+
+/* Race Track Travels — White / Racing Red / Navy refresh */
+:root{--rt-red:#df2434;--rt-red-dark:#bd1828;--rt-navy:#142b4a;--rt-ink:#303846;--rt-muted:#667085;--rt-paper:#fff;--rt-soft:#f4f6f9;color:var(--rt-ink);background:var(--rt-paper)}
+html,body,.site-shell{background:#fff!important;color:var(--rt-ink)}
+:focus-visible{outline-color:var(--rt-red)!important}
+.topline{background:var(--rt-navy)!important;color:#fff!important}
+.topline a{color:#fff}
+.site-header{background:#fff!important;border-bottom:1px solid #e6e9ef!important;box-shadow:0 5px 22px #142b4a0b}
+.brand-mark{border:2px solid var(--rt-red)!important;color:var(--rt-red)!important;font-weight:800}
+.brand-name{color:var(--rt-navy)!important}.brand-name b{color:var(--rt-red)!important}.brand-name small{color:#687386!important}
+.desktop-nav a{color:#344054!important;font-weight:600}.desktop-nav a:hover{color:var(--rt-red)!important}
+.header-cta,.button-gold,.mobile-nav button{background:var(--rt-red)!important;color:#fff!important;border-color:var(--rt-red)!important;border-radius:6px!important;box-shadow:0 7px 18px #df243426}
+.header-cta:hover,.button-gold:hover,.mobile-nav button:hover{background:var(--rt-red-dark)!important;border-color:var(--rt-red-dark)!important}
+.mobile-menu{color:var(--rt-navy)!important}
+.mobile-nav{background:#fff!important;border-color:#e4e8ef!important;box-shadow:0 12px 25px #142b4a14}
+.mobile-nav a{color:var(--rt-navy)!important}
+.hero{background-position:center 58%!important}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,35,62,.88),rgba(13,35,62,.48) 55%,rgba(13,35,62,.12));pointer-events:none}
+.hero-content{position:relative;z-index:1}.hero h1{color:#fff!important}.hero h1 em,.section-heading h2 em,.intro-grid h2 em,.statement-band h2 em,.booking-callout h2 em,.booking-heading h2 em{color:#ff6671!important}
+.eyebrow,.section-kicker{color:var(--rt-red)!important}.eyebrow span{background:var(--rt-red)!important}
+.hero .eyebrow{color:#fff!important}.hero .eyebrow span{background:#ff5967!important}
+.hero-content>p{color:#f1f4f8!important}.button-quiet{color:#fff!important}
+.hero-foot{color:#fff!important}.hero-index{display:none}
+.trust-strip{background:#fff!important;border-bottom:1px solid #e7eaf0!important}
+.trust-icon,.trust-icon svg{color:var(--rt-red)!important}.trust-strip b{color:var(--rt-navy)!important}.trust-strip small{color:#667085!important}
+.intro-section,.booking-section-wrap{background:#f5f7fa!important;color:var(--rt-navy)!important}
+.intro-grid h2,.section-heading h2,.booking-heading h2{color:var(--rt-navy)!important}
+.intro-grid h2 em{color:var(--rt-red)!important}.intro-copy p{color:#596579!important}.intro-copy .lead{color:var(--rt-navy)!important}
+.intro-copy .text-link,.text-link{color:var(--rt-red)!important}
+.fleet-section,.services-section,.destinations-section{background:#fff!important;color:var(--rt-ink)!important}
+.section-heading>p{color:#667085!important}
+.fleet-card{background:#fff!important;border:1px solid #e5e9f0!important;border-radius:12px!important;overflow:hidden;box-shadow:0 8px 24px #142b4a0a}
+.fleet-card:hover{border-color:#df243455!important;box-shadow:0 14px 30px #142b4a12}
+.fleet-number{color:#fff!important;background:var(--rt-red);padding:5px 8px;border-radius:4px}
+.fleet-category,.fleet-meta,.fleet-info .text-link{color:var(--rt-red)!important}
+.fleet-info h3,.service-card h3{color:var(--rt-navy)!important}
+.fleet-info>p,.service-card>p{color:#667085!important}
+.fleet-meta{border-color:#e7eaf0!important}
+.statement-band{background-color:var(--rt-navy)!important}
+.statement-band:before{opacity:.8}
+.statement-band h2{color:#fff!important}.statement-band p{color:#edf1f7!important}
+.button-outline{border-color:#fff!important;color:#fff!important;border-radius:6px!important}.button-outline:hover{background:var(--rt-red)!important;border-color:var(--rt-red)!important}
+.services-grid{border-color:#e4e8ef!important}
+.service-card{background:#fff!important;color:var(--rt-ink)!important;border-color:#e4e8ef!important;min-height:230px}
+.service-card:hover{background:#f7f8fb!important}
+.service-top,.service-detail,.service-arrow{color:var(--rt-red)!important}
+.destinations-section{background:#f5f7fa!important}
+.destination-card{border-radius:10px!important;overflow:hidden}
+.destination-card>span{color:#ffd9dd!important}
+.more-destinations>span{color:#667085!important}.more-destinations button{color:var(--rt-navy)!important}
+.booking-callout{background:var(--rt-navy)!important;color:#fff!important}
+.booking-callout .section-kicker{color:#ff8b94!important}.booking-callout h2{color:#fff!important}.booking-callout h2 em{color:#ff8b94!important}
+.booking-callout p{color:#e1e7ef!important}
+.booking-actions .button-gold{background:var(--rt-red)!important;border-color:var(--rt-red)!important;color:#fff!important}
+.booking-actions>a{color:#fff!important}
+.booking-heading .section-kicker{color:var(--rt-red)!important}
+.floating-whatsapp{background:#1f9d65!important;color:#fff!important;border-radius:999px!important;box-shadow:0 8px 24px #0b57354a!important}
+.mobile-bottom-cta{background:var(--rt-red)!important;border-color:var(--rt-red)!important;color:#fff!important;border-radius:999px!important}
+@media(max-width:700px){.mobile-nav{top:106px}.hero{background-position:60% center!important}.hero:before{background:linear-gradient(90deg,rgba(13,35,62,.86),rgba(13,35,62,.42))}.fleet-card{border-radius:10px!important}}
