@@ -25,7 +25,7 @@ export default function App() {
   return <div className="site-shell">
     <div className="topline"><span>COIMBATORE TAXI & TRAVEL SERVICES</span><span>COIMBATORE · TAMIL NADU</span><a href={SITE_CONFIG.telHref}><Phone size={13}/> {SITE_CONFIG.phoneDisplay}</a></div>
     <header className="site-header">
-      <a href="#" className="brand-lockup" aria-label="Race Track Travels home"><span className="brand-mark brand-mark-rpt">RPT<span>✦</span></span><span className="brand-name">RACE TRACK <b>TRAVELS</b><small>YOUR RIDE. YOUR ROUTE.</small></span></a>
+      <a href="#" className="brand-lockup" aria-label="Race Track Travels home"><span className="brand-mark brand-mark-rpt">RTT<span>✦</span></span><span className="brand-name">RACE TRACK <b>TRAVELS</b><small>YOUR RIDE. YOUR ROUTE.</small></span></a>
       <nav className="desktop-nav">{nav.map(n=><a key={n.href} href={n.href}>{n.label}</a>)}</nav>
       <button className="header-cta" onClick={scrollBooking}>Book a taxi <ArrowUpRight size={16}/></button>
       <button className="mobile-menu" aria-label="Toggle menu" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button>
