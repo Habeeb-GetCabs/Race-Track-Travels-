@@ -334,3 +334,57 @@ p,li{
   .hero-actions .button-gold,.mobile-bottom-cta{font-size:15px!important;padding:13px 15px!important}
   .brand-name{letter-spacing:.07em!important}
 }
+
+
+/* Fleet cards: clean, even-height layout without passenger/luggage spec rows */
+.fleet-card{display:flex!important;flex-direction:column!important;height:100%!important}
+.fleet-info{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:flex-start!important}
+.fleet-info>p{min-height:0!important;margin-bottom:18px!important}
+.fleet-info .text-link{margin-top:auto!important;padding-top:12px!important}
+.fleet-grid{align-items:stretch!important}
+@media(max-width:700px){
+  .fleet-grid{align-items:stretch!important;gap:12px!important}
+  .fleet-info{padding:16px 13px 18px!important}
+  .fleet-info>p{font-size:16px!important;line-height:1.65!important;margin-bottom:12px!important}
+  .fleet-category{font-size:12px!important;line-height:1.45!important;letter-spacing:.09em!important}
+  .fleet-info h3{font-size:25px!important}
+  .fleet-info .text-link{font-size:14px!important;line-height:1.45!important}
+}
+/* Booking enquiry: light, compact, high-contrast and readable */
+.booking-panel{
+  background:#f5f7fa!important;
+  color:#142b4a!important;
+  padding:36px 0!important;
+}
+.booking-panel h2{color:#142b4a!important;font-size:clamp(28px,4vw,42px)!important;line-height:1.15!important}
+.booking-panel p{color:#536176!important}
+.booking-panel .grid{gap:22px!important}
+.booking-panel .bg-white{border-radius:12px!important}
+.booking-panel label{font-size:15px!important;color:#26364d!important}
+.booking-panel input,.booking-panel select,.booking-panel textarea{
+  min-height:48px!important;
+  border-radius:6px!important;
+  font-size:16px!important;
+  line-height:1.5!important;
+  background:#fff!important;
+  color:#142b4a!important;
+}
+.booking-panel textarea{min-height:92px!important}
+.booking-panel input::placeholder,.booking-panel textarea::placeholder{color:#68778b!important;opacity:1!important}
+.booking-panel button[type="submit"],.booking-panel a.inline-flex,.booking-panel button{
+  min-height:48px;
+  font-size:16px!important;
+}
+@media(max-width:700px){
+  .booking-panel{padding:26px 0!important}
+  .booking-panel .max-w-7xl{padding-left:0!important;padding-right:0!important}
+  .booking-panel .grid.grid-cols-1.lg\\:grid-cols-12{gap:22px!important}
+  .booking-panel .lg\\:col-span-5,.booking-panel .lg\\:col-span-7{grid-column:span 1 / span 1!important}
+  .booking-panel .lg\\:col-span-5>p:first-child{margin-bottom:6px!important}
+  .booking-panel .lg\\:col-span-5>p:nth-child(3){margin-top:8px!important}
+  .booking-panel .lg\\:col-span-5>div{margin-top:16px!important;padding-top:14px!important;gap:12px!important}
+  .booking-panel .lg\\:col-span-7{padding:18px!important}
+  .booking-panel .grid.grid-cols-1.sm\\:grid-cols-2,
+  .booking-panel .grid.grid-cols-1.sm\\:grid-cols-3{gap:14px!important}
+  .booking-panel form{gap:14px!important}
+}
