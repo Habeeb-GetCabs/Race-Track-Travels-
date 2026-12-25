@@ -1,0 +1,16 @@
+{
+  "name": "Race Track Travels",
+  "short_name": "Race Track",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#142B4A",
+  "icons": [
+    {
+      "src": "/rtt-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
