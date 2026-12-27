@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Check, Copy, ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { trackAnalyticsEvent } from '../utils/analytics';
 import {
   SITE_CONFIG,
   TRIP_TYPE_OPTIONS,
@@ -97,6 +98,9 @@ export function BookingSection({ prefill }: BookingSectionProps) {
 
     const message = formatWhatsAppEnquiryMessage(formData);
     const whatsappUrl = buildWhatsAppUrl(message);
+
+    // A validated enquiry was handed off to WhatsApp; this is not a confirmed booking.
+    trackAnalyticsEvent('booking_enquiry_submit', { enquiry_channel: 'whatsapp' });
 
     setErrors({});
     setCopied(false);
